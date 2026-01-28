@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Backline Pictures — Film Placement & Watch Window</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #050608;
+      --bg-alt: #090b12;
+      --accent: #f5f5f7;
+      --muted: #a0a4b0;
+      --line: #1b1f27;
+      --pill: #141824;
+      --highlight: #f5c96b;
+      --font-main: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        system-ui, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top, #181b2a 0, #050608 55%),
+        linear-gradient(to bottom, #050608, #090b12 60%, #050608 100%);
+      color: var(--accent);
+      font-family: var(--font-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ANIMATIONS */
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(26px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-26px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .fade-up {
+      opacity: 0;
+      animation: fadeUp 0.7s ease-out forwards;
+    }
+
+    .fade-in {
+      opacity: 0;
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+
+    .slide-in-right {
+      opacity: 0;
+      animation: slideInRight 0.7s ease-out forwards;
+    }
+
+    .slide-in-left {
+      opacity: 0;
+      animation: slideInLeft 0.7s ease-out forwards;
+    }
+
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.3s; }
+    .delay-3 { animation-delay: 0.45s; }
+    .delay-4 { animation-delay: 0.6s; }
+    .delay-5 { animation-delay: 0.75s; }
+    .delay-6 { animation-delay: 0.9s; }
+
+    /* HEADER */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(27, 31, 39, 0.7);
+      backdrop-filter: blur(18px);
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 6, 8, 0.96),
+        rgba(5, 6, 8, 0.9),
+        rgba(5, 6, 8, 0.75),
+        transparent
+      );
+      animation: fadeIn 0.6s ease-out forwards;
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .logo-main {
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .logo-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.16em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.2s ease-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      padding: 7px 16px;
+      color: var(--muted);
+      background: rgba(10, 12, 18, 0.9);
+      transition: border-color 0.2s ease-out, color 0.2s ease-out,
+        background 0.2s ease-out, transform 0.15s ease-out, box-shadow 0.15s ease-out;
+    }
+
+    .nav-cta:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(15, 18, 26, 0.95);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6);
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 64px 20px;
+      border-bottom: 1px solid rgba(27, 31, 39, 0.7);
+    }
+
+    /* HERO */
+
+    .hero {
+      padding-top: 80px;
+      padding-bottom: 80px;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 4vw, 46px);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, #ffffff, #f5c96b);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 10px;
+    }
+
+    .hero-id-line {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .hero-meta span {
+      padding-right: 14px;
+      border-right: 1px solid var(--line);
+    }
+
+    .hero-meta span:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .hero-panel {
+      border-radius: 22px;
+      border: 1px solid rgba(27, 31, 39, 0.9);
+      background: radial-gradient(circle at top left, #202331 0, #050608 55%);
+      padding: 22px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.65);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-panel-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .hero-panel-main {
+      font-size: 13px;
+      color: var(--accent);
+      min-height: 80px;
+      transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+    }
+
+    .hero-panel-main strong {
+      font-weight: 500;
+    }
+
+    .hero-panel-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      margin-top: 4px;
+    }
+
+    .hero-pill {
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      padding: 4px 12px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      background: var(--pill);
+    }
+
+    .hero-slider-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .hero-arrow {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      cursor: pointer;
+      background: rgba(10, 12, 18, 0.9);
+      transition: background 0.15s ease-out, border-color 0.15s ease-out,
+        transform 0.15s ease-out;
+    }
+
+    .hero-arrow:hover {
+      background: rgba(18, 21, 30, 0.95);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .hero-slider-indicator {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    /* GENERIC SECTION ELEMENTS */
+
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 14px;
+    }
+
+    .section-body {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 540px;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 40px;
+    }
+
+    .list-block {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .list-block h4 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .list-block ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .list-block li {
+      margin-bottom: 4px;
+    }
+
+    /* STEPS / HOW IT WORKS */
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .step-card {
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: linear-gradient(to bottom right, #11131b, #050608);
+      padding: 16px 16px 14px;
+      font-size: 12px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease-out, box-shadow 0.18s ease-out,
+        border-color 0.18s ease-out;
+    }
+
+    .step-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(245, 201, 107, 0.12), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.2s ease-out;
+      pointer-events: none;
+    }
+
+    .step-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+      border-color: rgba(245, 201, 107, 0.6);
+    }
+
+    .step-card:hover::before {
+      opacity: 1;
+    }
+
+    .step-index {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .step-title {
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .step-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* PRICING / HOSTING */
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 32px;
+      margin-top: 22px;
+    }
+
+    .pricing-card {
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: linear-gradient(to bottom right, #151827, #050608);
+      padding: 18px 18px 16px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.18s ease-out, box-shadow 0.18s ease-out,
+        border-color 0.18s ease-out;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+      border-color: rgba(245, 201, 107, 0.6);
+    }
+
+    .pricing-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    .pricing-main {
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    .pricing-main span {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+
+    .pricing-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pricing-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .pill {
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      padding: 3px 10px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    /* APPLICATION PANEL */
+
+    .apply-panel {
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: linear-gradient(to bottom right, #151827, #050608);
+      padding: 18px 18px 16px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.18s ease-out, box-shadow 0.18s ease-out,
+        border-color 0.18s ease-out;
+    }
+
+    .apply-panel:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+      border-color: rgba(245, 201, 107, 0.6);
+    }
+
+    .apply-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .apply-pill {
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      padding: 4px 12px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+
+    .apply-cta {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 18px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      background: #f5f5f7;
+      color: #050608;
+      cursor: pointer;
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out,
+        background 0.15s ease-out;
+    }
+
+    .apply-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6);
+      background: #ffffff;
+    }
+
+    .apply-note {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* CONTACT */
+
+    .contact-block {
+      max-width: 520px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .contact-row {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .contact-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+    }
+
+    .contact-value {
+      font-size: 13px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid rgba(27, 31, 39, 0.7);
+      padding: 18px 20px 26px;
+      font-size: 11px;
+      color: var(--muted);
+      animation: fadeIn 0.7s ease-out forwards;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .footer-right a {
+      cursor: pointer;
+    }
+
+    @media (max-width: 880px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 60px;
+      }
+      .grid-two,
+      .pricing-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="nav">
+        <div class="logo-block fade-in delay-1">
+          <div class="logo-main">BACKLINE PICTURES</div>
+          <div class="logo-tag">Private application‑based placement</div>
+        </div>
+        <nav class="nav-links fade-in delay-2">
+          <a href="#how">Process</a>
+          <a href="#pricing">Hosting</a>
+          <a href="#catalog">Catalog</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a href="watchparty.html" class="nav-cta fade-in delay-3">
+          WATCH PARTY
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="section hero">
+        <div class="slide-in-left delay-1">
+          <div class="hero-kicker">Application‑based film placement</div>
+          <h1 class="hero-title">
+            A controlled <span>watch window</span> for independent film.
+          </h1>
+          <p class="hero-sub">
+            Backline hosts selected films in a focused, time‑boxed watch period with optional
+            ongoing catalog placement and per‑view revenue.
+          </p>
+          <p class="hero-id-line">
+            Backline Pictures
+          </p>
+          <div class="hero-meta">
+            <span>Curated placement</span>
+            <span>30‑day watch window</span>
+            <span>Optional catalog hosting</span>
+          </div>
+        </div>
+        <aside class="hero-panel slide-in-right delay-2">
+          <div class="hero-panel-label">Core function</div>
+          <div id="heroSlideText" class="hero-panel-main">
+            <strong>Placement, not a platform.</strong> Backline provides a structured release
+            window and optional catalog presence for films that are already finished and rights‑clear.
+            You bring the work and the audience; Backline handles the frame.
+          </div>
+          <div class="hero-panel-foot">
+            <div class="hero-pill">Application only</div>
+            <div class="hero-slider-controls">
+              <button class="hero-arrow" id="heroPrev" aria-label="Previous">
+                ‹
+              </button>
+              <button class="hero-arrow" id="heroNext" aria-label="Next">
+                ›
+              </button>
+              <span class="hero-slider-indicator" id="heroIndicator">1 / 4</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="section fade-up delay-2" id="how">
+        <div class="section-label">Process</div>
+        <h2 class="section-title">How placement works</h2>
+        <p class="section-body">
+          The system is simple on the surface and strict underneath. Backline is built for finished
+          films that can stand on their own and be treated like a real release, not a test upload.
+        </p>
+
+        <div class="steps-grid">
+          <article class="step-card fade-up delay-2">
+            <div class="step-index">Step 01</div>
+            <div class="step-title">Application &amp; screener</div>
+            <div class="step-meta">
+              You request an application link, submit a private screener, synopsis, credits, and
+              rights confirmation. Only completed films are considered.
+            </div>
+          </article>
+
+          <article class="step-card fade-up delay-3">
+            <div class="step-index">Step 02</div>
+            <div class="step-title">Internal review</div>
+            <div class="step-meta">
+              Backline evaluates narrative, execution, and rights clarity. This is a seriousness
+              filter, not a popularity contest.
+            </div>
+          </article>
+
+          <article class="step-card fade-up delay-4">
+            <div class="step-index">Step 03</div>
+            <div class="step-title">30‑day watch window</div>
+            <div class="step-meta">
+              If accepted, your film is scheduled for a 30‑day watch period with a dedicated page
+              and controlled access link for your audience.
+            </div>
+          </article>
+
+          <article class="step-card fade-up delay-5">
+            <div class="step-index">Step 04</div>
+            <div class="step-title">Optional catalog hosting</div>
+            <div class="step-meta">
+              After the window, you can opt into ongoing hosting at a flat monthly rate, with
+              per‑view pricing on Backline’s catalog.
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PRICING / HOSTING -->
+      <section class="section fade-up delay-2" id="pricing">
+        <div class="section-label">Hosting &amp; revenue</div>
+        <h2 class="section-title">Optional catalog placement</h2>
+        <p class="section-body">
+          The watch window is the event. The catalog is the shelf. You decide whether your film
+          stays available after the initial 30‑day period.
+        </p>
+
+        <div class="pricing-grid">
+          <div class="slide-in-left delay-3">
+            <div class="pricing-card">
+              <div class="pricing-tag">Catalog hosting</div>
+              <div class="pricing-main">
+                $25<span>/ month &mdash; optional</span>
+              </div>
+              <div class="pricing-note">
+                Keep your film live in the Backline catalog after the initial watch window. No
+                long‑term lock‑in; you can cancel hosting at any time.
+              </div>
+              <div class="pill-row">
+                <div class="pill">Flat monthly hosting</div>
+                <div class="pill">No percentage on ticket price</div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-in-right delay-4">
+            <div class="pricing-card">
+              <div class="pricing-tag">Re‑watch pricing</div>
+              <div class="pricing-main">
+                $0.99 &ndash; $5<span> per view</span>
+              </div>
+              <div class="pricing-note">
+                You set your re‑watch price within the Backline range. Viewers pay per view through
+                your catalog page; revenue is settled according to your agreement.
+              </div>
+              <div class="pricing-meta">
+                Exact splits, payment schedule, and processing details are defined in your hosting
+                terms. No performance guarantees, no minimums.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATALOG / POSITIONING -->
+      <section class="section fade-up delay-3" id="catalog">
+        <div class="grid-two">
+          <div class="slide-in-left delay-3">
+            <div class="section-label">Catalog</div>
+            <h2 class="section-title">Backline pictures movie catalog</h2>
+            <p class="section-body">
+              The catalog is not a public streaming platform. It is a controlled shelf of films that
+              have already passed through the watch window and chosen to remain available.
+            </p>
+            <div class="list-block">
+              <h4>What lives here</h4>
+              <ul>
+                <li>• Films that completed a 30‑day watch window</li>
+                <li>• Titles with clear rights and settled terms</li>
+                <li>• Projects whose directors opted into hosting</li>
+              </ul>
+            </div>
+          </div>
+          <div class="slide-in-right delay-4">
+            <div class="list-block">
+              <h4>Viewer experience</h4>
+              <ul>
+                <li>• Clean title page per film</li>
+                <li>• Simple per‑view pricing ($0.99–$5)</li>
+                <li>• No algorithmic clutter</li>
+                <li>• Time‑agnostic access while hosting is active</li>
+              </ul>
+            </div>
+            <div class="list-block" style="margin-top: 14px;">
+              <h4>Not promised</h4>
+              <ul>
+                <li>• No guaranteed traffic or audience</li>
+                <li>• No marketing or promotion</li>
+                <li>• No implied distribution deal beyond hosting</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- APPLICATION PANEL -->
+      <section class="section fade-up delay-4" id="apply">
+        <div class="section-label">Application</div>
+        <h2 class="section-title">Request an application link</h2>
+        <p class="section-body">
+          There is no public form. If you are aligned with how Backline operates, you can request
+          an application link and receive the full terms, specs, and intake details.
+        </p>
+
+        <div class="apply-panel" style="margin-top: 22px;">
+          <div class="apply-row">
+            <div class="apply-pill">Placement &amp; optional hosting</div>
+            <button class="apply-cta">
+              Request application link
+            </button>
+          </div>
+          <div class="apply-note">
+            Requests should include a short introduction, a private screener link, and confirmation
+            that your film is finished and rights‑clear. Unsolicited file attachments may be deleted
+            unread.
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section fade-up delay-4" id="contact">
+        <div class="section-label">Contact</div>
+        <h2 class="section-title">Access &amp; communication</h2>
+        <div class="contact-block">
+          <p>
+            Backline Pictures operates as a closed division. All communication should be concise,
+            professional, and assume no entitlement to placement or hosting.
+          </p>
+
+          <div class="contact-row">
+            <div class="contact-label">General</div>
+            <div class="contact-value">backlinemedia@mail.com</div>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-label">Hosting &amp; terms</div>
+            <div class="contact-value">backlinemedia@post.com</div>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-label">Rights &amp; legal</div>
+            <div class="contact-value">backlinemedia@usa.com</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-left">
+          <span>Backline Pictures</span>
+          <span>Film placement, 30‑day watch windows, and optional catalog hosting.</span>
+          <span>
+            © Backline Pictures. All rights reserved. Any redistribution, reproduction, or
+            unauthorized hosting of content is strictly prohibited.
+          </span>
+        </div>
+        <div class="footer-right">
+          <a href="legal.html">Legal</a>
+          <a href="imprint.html">Imprint</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Core function slider content
+    const heroSlides = [
+      {
+        text: "<strong>Placement, not a platform.</strong> Backline provides a structured release window and optional catalog presence for films that are already finished and rights‑clear. You bring the work and the audience; Backline handles the frame."
+      },
+      {
+        text: "<strong>KYC‑verified access.</strong> Applicants are identity‑verified to confirm they are 18+ and authorized to submit the work on behalf of the rights holder."
+      },
+      {
+        text: "<strong>DRM‑protected hosting.</strong> Films are hosted on a DRM‑protected web environment. Playback is controlled, access is time‑bound, and links are not designed to be shared freely."
+      },
+      {
+        text: "<strong>Capture‑restricted viewing.</strong> Screen recording and screenshots are prohibited by policy. While no system is absolute, Backline’s environment is structured to discourage casual redistribution attempts."
+      }
+    ];
+
+    let heroIndex = 0;
+    const heroTextEl = document.getElementById("heroSlideText");
+    const heroIndicatorEl = document.getElementById("heroIndicator");
+    const heroPrev = document.getElementById("heroPrev");
+    const heroNext = document.getElementById("heroNext");
+
+    function updateHeroSlide(direction) {
+      heroTextEl.style.opacity = 0;
+      heroTextEl.style.transform = direction === "next"
+        ? "translateX(18px)"
+        : "translateX(-18px)";
+
+      setTimeout(() => {
+        heroTextEl.innerHTML = heroSlides[heroIndex].text;
+        heroIndicatorEl.textContent = (heroIndex + 1) + " / " + heroSlides.length;
+        heroTextEl.style.opacity = 1;
+        heroTextEl.style.transform = "translateX(0)";
+      }, 180);
+    }
+
+    heroPrev.addEventListener("click", () => {
+      heroIndex = (heroIndex - 1 + heroSlides.length) % heroSlides.length;
+      updateHeroSlide("prev");
+    });
+
+    heroNext.addEventListener("click", () => {
+      heroIndex = (heroIndex + 1) % heroSlides.length;
+      updateHeroSlide("next");
+    });
+  </script>
+</body>
+</html>
